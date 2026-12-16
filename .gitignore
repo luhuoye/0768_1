@@ -1,0 +1,17 @@
+build/
+dist/
+__pycache__/
+*.py[cod]
+*.autosave
+*.log
+.venv/
+
+# Keep the Engenu split font archives in the repository.
+!assets/
+!assets/fonts/
+!assets/fonts/engenu_parts/
+!assets/fonts/engenu_parts/README.md
+!assets/fonts/engenu_parts/.gitkeep
+!assets/fonts/engenu_parts/engenu.zip.00
+!assets/fonts/engenu_parts/engenu.zip.01
+!assets/fonts/engenu_parts/engenu.zip.02
