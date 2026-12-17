@@ -1,0 +1,45 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller==6.13.0
+      - name: Build application
+        run: pyinstaller nuosuhxop_ai.spec --noconfirm
+      - name: Zip portable application
+        shell: pwsh
+        run: Compress-Archive -Path dist/nuosuhxop-ai/* -DestinationPath nuosuhxop-ai-windows-x64.zip
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+      - name: Build installer
+        run: iscc installer.iss
+      - name: Upload portable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuosuhxop-ai-windows-x64
+          path: nuosuhxop-ai-windows-x64.zip
+      - name: Upload setup
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuosuhxop-ai-setup-1.0.0
+          path: installer_output/nuosuhxop-ai-setup-1.0.0.exe
