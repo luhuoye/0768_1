@@ -9,6 +9,10 @@ on:
 jobs:
   validate:
     runs-on: windows-latest
+    env:
+      # Force UTF-8 so Chinese / Yi script can be printed on Windows runners
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -34,5 +38,20 @@ jobs:
           python validation/check_yi_syllables.py --string "Wi-Fi ꆈꌠ"
 
       - name: Import app core
+        shell: pwsh
         run: |
-          python -c "from app.core import load_kb, ControlledTranslator; kb=load_kb(); t=ControlledTranslator(kb); r=t.translate('设置','Settings'); print(r.format_report()[:200])"
+          $env:PYTHONIOENCODING = "utf-8"
+          $env:PYTHONUTF8 = "1"
+          python -c @"
+          import sys
+          sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+          from app.core import load_kb, ControlledTranslator
+          kb = load_kb()
+          t = ControlledTranslator(kb)
+          r = t.translate('设置', 'Settings')
+          text = r.format_report()[:200]
+          print(text)
+          assert len(kb.terms) >= 100
+          assert r.source == '设置'
+          print('IMPORT_OK')
+          "@
