@@ -1,4 +1,0 @@
-PySide6==6.8.3
-requests>=2.32,<3
-huggingface_hub>=0.27,<2
-platformdirs>=4.3,<5
