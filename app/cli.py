@@ -14,6 +14,12 @@ from app.core import load_kb, ControlledTranslator
 
 
 def main() -> int:
+    # Windows consoles may be cp1252; avoid UnicodeEncodeError
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
     parser = argparse.ArgumentParser(description="Nuosu controlled translator CLI")
     parser.add_argument("source", help="Source string")
     parser.add_argument("--context", "-c", default="")
