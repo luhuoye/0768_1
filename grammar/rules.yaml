@@ -1,0 +1,120 @@
+# Machine-checkable rules for Nuosu (iii) AOSP translation
+# Version: 0.1
+# Status: draft – verify with native speakers and official sources
+
+meta:
+  language_code: iii
+  script: Yi
+  unicode_block_syllables: "U+A000-U+A48F"
+  unicode_block_radicals: "U+A490-U+A4CF"
+  standard_name: "凉山规范彝文（诺苏）"
+  base_dialect: "圣乍话"
+  standard_pronunciation: "喜德语音"
+  writing_direction: LTR
+  version: "0.1"
+
+character_ranges:
+  allowed_syllables:
+    start: 0xA000
+    end: 0xA48C   # last syllable + iteration mark range careful
+  allowed_radicals:
+    start: 0xA490
+    end: 0xA4CF
+  iteration_mark: 0xA015   # ꀕ – NOT a "wu" syllable; syllable iteration mark
+  forbidden:
+    - classic_yi_logographs
+    - yunnan_standard_yi
+    - guizhou_yi
+    - unconfirmed_variants
+
+tones:
+  high: "t"          # 55 高平
+  mid: null          # 33 中平（无标记）
+  low: "p"           # 21 低降
+  secondary_high: "x" # 次高（方案原文为准，文献常记 44 或 34）
+  note: "次高调具体调值以《彝文规范方案》原文为准，待母语者确认"
+
+placeholders:
+  preserve_exactly:
+    - "%s"
+    - "%d"
+    - "%f"
+    - "%%"
+    - "%1$s"
+    - "%2$d"
+    - "%1$d"
+    - "%2$s"
+  xliff_g: true          # keep <xliff:g id="..."> structure and id
+  allow_reorder: true    # may move placeholder position for SOV, but never change numbers or delete
+  forbidden_actions:
+    - add_placeholder
+    - remove_placeholder
+    - renumber_placeholder
+    - translate_placeholder_content
+
+untranslatable:
+  brands: ["Android", "Google", "Pixel", "Chrome", "YouTube"]
+  tech_abbreviations:
+    - "Wi-Fi"
+    - "GPS"
+    - "5G"
+    - "4G"
+    - "USB"
+    - "NFC"
+    - "APK"
+    - "OTA"
+    - "VPN"
+    - "HTML"
+    - "HTTP"
+    - "HTTPS"
+    - "JSON"
+    - "XML"
+    - "SDK"
+    - "API"
+  resource_attributes:
+    - 'translatable="false"'
+  package_class_file: true   # never translate package names, class names, filenames
+
+term_status:
+  allowed_for_release: ["已批准"]
+  candidate_only: ["候选", "待审核"]
+  historical: ["已废弃", "已否决"]
+  never_auto_approve: true
+
+loanword_policy:
+  priority:
+    - retain_international_abbreviation
+    - phonetic_borrowing_from_putonghua
+    - semantic_or_compound
+    - retain_original_pending_review
+  source_language_preference: "普通话"
+  note: "规范方案：新词原则上从汉语普通话借入，语音尽量用与普通话对应的字书写"
+
+syntax:
+  basic_order: SOV
+  modifiers: postnominal   # adjectives, numerals usually after head
+  ui_button_style: "verb_phrase_after_object_preferred"
+  plural_resource: "primarily_other_but_must_provide_other"
+
+validation_checks:
+  - no_non_yi_syllable_characters_except_punctuation_and_latin_for_abbreviations
+  - placeholders_intact
+  - no_approved_term_conflict
+  - status_not_auto_approved
+  - context_required_for_polysemous_terms
+
+output_format_required_fields:
+  - source_text
+  - resource_path
+  - context
+  - target_lang: "iii"
+  - approved_hits
+  - recommended_translation
+  - strategy
+  - grammar_note
+  - placeholder_check
+  - length_risk
+  - status
+  - alternatives
+  - conflict_check
+  - human_confirmation_needed

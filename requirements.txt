@@ -1,0 +1,4 @@
+customtkinter>=5.2.0
+# Optional: for future local LLM integration
+# llama-cpp-python>=0.2.0
+# onnxruntime>=1.16.0

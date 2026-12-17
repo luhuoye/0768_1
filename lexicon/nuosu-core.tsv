@@ -1,0 +1,57 @@
+# nuosu-core.tsv — 核心基础词汇（公开教学材料整理，状态均为候选/参考）
+# 来源线索：Liangshan Yi Language Lessons 公开摘要、Northern Yi numbers 公开列表、
+# BabelStone 600 Phrases 公开课词汇表摘要、公共短语页。
+# 全部 status=候选；正式使用前须母语者审核。不得视为官方规范词。
+# 字段：id	zh	en	yi_script	yi_pinyin	pos	domain	status	source_note
+
+id	zh	en	yi_script	yi_pinyin	pos	domain	status	source_note
+C001	我	I/me	ꉢ	nga	pron	core	候选	公开教材常见
+C002	你	you (sg)	ꆏ	ne	pron	core	候选	公开教材常见
+C003	他/她	he/she	ꋌ	cy	pron	core	候选	公开教材常见
+C004	我们	we	ꉪ	ngop	pron	core	候选	公开教材常见
+C005	你们	you (pl)	ꆍ	nop	pron	core	候选	公开教材常见
+C006	什么	what	ꑞ	xix	pron	core	候选	公开教材常见
+C007	哪里	where	ꇿ	kat	pron	core	候选	公开教材常见
+C008	不	not	ꀋ	ap	part	core	候选	否定助词
+C009	有	have	ꐥ	jjo	v	core	候选	公开教材
+C010	吃	eat	ꋠ	zze	v	core	候选	公开教材
+C011	去	go	ꁧ	bbo	v	core	候选	公开教材
+C012	来	come	ꇁ	la	v	core	候选	公开教材
+C013	做	do	ꃅ	mu	v	core	候选	公开教材
+C014	说	speak	ꉉ	hxip	v	core	候选	公开教材
+C015	买	buy	ꃺ	vy	v	core	候选	公开教材
+C016	饭/粮食	cooked rice/food	ꋠ	zza	n	core	候选	公开教材（注意与吃 zze 区分）
+C017	肉	meat	ꎭ	she	n	core	候选	公开教材
+C018	猪	pig	ꃪ	vot	n	core	候选	公开教材
+C019	鸡	chicken	ꃬ	va	n	core	候选	公开教材
+C020	人	person	ꊿ	co	n	core	候选	公开教材
+C021	今天	today	ꀃꑍ	ip nyip	n	time	候选	公开教材
+C022	名字	name	ꂓ	hmi	n	core	候选	公开教材
+C023	工作	work	ꑘꁨ	nyop bbop	n	core	候选	公开教材
+C024	能/会	can	ꉆ	hxit	v	core	候选	公开教材
+C025	完/结束	finish	ꌐ	sat	v	core	候选	公开教材
+C026	请	please	ꁨ	bbop	part	core	候选	公开教材
+C027	从	from	ꄉ	da	prep	core	候选	公开教材
+C028	一	one	ꋍ	cyp	num	number	候选	公开数字表
+C029	二	two	ꑍ	nyip	num	number	候选	公开数字表
+C030	三	three	ꌕ	suo	num	number	候选	公开数字表
+C031	四	four	ꇖ	ly	num	number	候选	公开数字表
+C032	五	five	ꉬ	nge	num	number	候选	公开数字表
+C033	六	six	ꃘ	fut	num	number	候选	公开数字表
+C034	七	seven	ꏃ	shyp	num	number	候选	公开数字表
+C035	八	eight	ꉆ	hxit	num	number	候选	公开数字表（与“能”同形，靠语境）
+C036	九	nine	ꈞ	ggu	num	number	候选	公开数字表
+C037	十	ten	ꊰ	ci	num	number	候选	公开数字表
+C038	百	hundred	ꉐ	hxa	num	number	候选	公开数字表
+C039	千	thousand	ꄙ	dur	num	number	候选	公开数字表
+C040	诺苏/彝族	Nuosu/Yi people	ꆈꌠ	nuo su	n	ethnonym	候选	自称
+C041	彝语	Nuosu language	ꆈꌠꉙ	nuo su hxop	n	language	候选	自称
+C042	谢谢（常见音译）	thank you	ꈀꎭ	kax sha	phrase	phrase	候选	公开短语（多种说法，待核）
+C043	你好（吃了吗）	how are you	ꆏꋙꋠꀕꀐ	ne zzax ze w ox	phrase	phrase	候选	公开短语，待核字形
+C044	是	yes/be	ꉬꑴꇆ	nge yip luop	phrase	phrase	候选	公开短语，待核
+C045	城市	city/town	ꇓꈓ	lur kur	n	place	候选	公开教材
+C046	家	family/home	ꏤ	jiet	n	core	候选	公开教材
+C047	身体好吗	are you well	—	—	phrase	phrase	候选	口语材料，彝文待核
+C048	平安	peace/well	ꋬꂻ	zzyr muo	adj	core	候选	公开短语
+C049	汉族	Han people	ꉌꈲ	hxie mgat	n	ethnonym	候选	公开教材
+C050	喜德	Xide	ꑝꅇ	xit ddop	n	place	候选	标准音地点

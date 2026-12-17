@@ -1,0 +1,17 @@
+path	kind	entries_or_note	source_tier	in_release
+grammar/00-overview.md	规范文档	v0.1	A/B	yes
+grammar/10-orthography.md	正字法	v0.1	A	yes
+grammar/20-morphology.md	词法原则	v0.1	B	yes
+grammar/30-syntax.md	句法原则	v0.1	B	yes
+grammar/40-ui-style.md	UI风格	v0.1	A	yes
+grammar/rules.yaml	机器规则	v0.1	A	yes
+lexicon/yi_819_syllables.tsv	音节种子	结构+示例	A	yes
+terminology/aosp_terms_seed.csv	术语候选	100	seed	yes
+errors.tsv	纠错库	E001-E009	A	yes
+sources_manifest.tsv	来源台账	—	—	yes
+LICENSES.md	版权口径	—	—	yes
+assets/nuosu_kb/*	离线KB副本	同上	—	yes
+assets/raw/	原始PDF	空占位	—	no
+app/	桌面软件	Python+customtkinter	—	yes
+validation/	校验脚本	3+	—	yes
+.github/workflows/validate.yml	CI	—	—	yes
