@@ -1,0 +1,38 @@
+name: Validate Nuosu KB & Scripts
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Term consistency check
+        run: python validation/check_term_consistency.py terminology/aosp_terms_seed.csv
+
+      - name: Placeholder self-test
+        run: |
+          python validation/check_placeholders.py --source "Hello %1$s" --target "Hello %1$s"
+
+      - name: Yi syllable checker (smoke)
+        run: |
+          python validation/check_yi_syllables.py --string "Wi-Fi ꆈꌠ"
+
+      - name: Import app core
+        run: |
+          python -c "from app.core import load_kb, ControlledTranslator; kb=load_kb(); t=ControlledTranslator(kb); r=t.translate('设置','Settings'); print(r.format_report()[:200])"
