@@ -1,6 +1,0 @@
-@echo off
-chcp 65001 >nul
-cd /d "%~dp0.."
-call .venv\Scripts\activate.bat
-set PYTHONPATH=src
-python -m nuosuhxop_ai
