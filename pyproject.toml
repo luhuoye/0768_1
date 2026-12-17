@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nuosuhxop-ai"
+version = "1.0.0"
+description = "从Android 17开始，建设现代彝语技术语言体系。"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "PySide6==6.8.3",
+  "requests>=2.32,<3",
+  "huggingface_hub>=0.27,<2",
+  "platformdirs>=4.3,<5"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
