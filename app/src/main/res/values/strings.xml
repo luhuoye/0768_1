@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">0768-1</string>
+    <string name="shortcut_crop">长图裁剪</string>
+    <string name="shortcut_puzzle">图片拼图</string>
+    <string name="shortcut_search">搜索</string>
+    <string name="puzzle_mode1">图片适配拼图块</string>
+    <string name="puzzle_mode2">拼图块适配图片</string>
+    <string name="crop_mode1">等距框选导出</string>
+    <string name="history">历史记录</string>
+    <string name="settings">设置</string>
+    <string name="private_vault">私密</string>
+    <string name="search_hint">搜索…</string>
+    <string name="default_private_keyword">搜索</string>
+</resources>
